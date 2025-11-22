@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign Up / Login - Skincare</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="login-bg">
+  <!-- Video background container (YouTube embed clipped 1s..11s, muted+autoplay+loop) -->
+  <!-- Local clipped video (1s-11s) for background -->
+  <video id="bgClip" class="bg-video" autoplay muted loop playsinline aria-hidden="true">
+    <source src="/media/clip.mp4" type="video/mp4">
+  </video>
+  <!-- Video background container (YouTube embed, muted + autoplay + loop) -->
+  
+  <main class="container">
+    <h1>Welcome to Skincare</h1>
+
+    <section class="card hero">
+      <div class="blurb">
+        <img class="mini-badge" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsuCG2ebGX8CBJ4lAfn9VyM1X28DmaQJANtw&s" alt="badge">
+        <div class="blurb-text">
+          <h2>Find the right care for your skin</h2>
+          <p>Choose your skin type and get curated product recommendations.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card auth-card">
+      <div class="auth-tabs" role="tablist">
+        <button id="tabSignup" class="tab active" role="tab" aria-selected="true">Sign Up</button>
+        <button id="tabLogin" class="tab" role="tab" aria-selected="false">Log In</button>
+      </div>
+
+      <div class="auth-forms">
+        <div class="form-panel" id="panelSignup">
+          <h3>Create an account</h3>
+          <form id="signupForm">
+            <input name="name" placeholder="Full name" required />
+            <input name="email" placeholder="Email" type="email" required />
+            <input name="password" placeholder="Password" type="password" required />
+            <button type="submit">Sign Up</button>
+          </form>
+          <div id="signupMsg" class="msg"></div>
+          <p class="muted">Already have an account? <a href="#" id="toLogin">Log in</a></p>
+        </div>
+
+        <div class="form-panel hidden" id="panelLogin">
+          <h3>Welcome back</h3>
+          <!-- Social sign-in buttons removed (no external OAuth configured) -->
+          <form id="loginForm">
+            <input name="email" placeholder="Email" type="email" required />
+            <input name="password" placeholder="Password" type="password" required />
+            <button type="submit">Login</button>
+          </form>
+          <div id="loginMsg" class="msg"></div>
+          <p class="muted">New here? <a href="#" id="toSignup">Create an account</a></p>
+        </div>
+      </div>
+    </section>
+
+    <p>After login you will be redirected to the <a href="/index.html">main page</a>.</p>
+  </main>
+  <script src="/app.js"></script>
+  <div class="bg-play" id="bgPlay">
+    <button id="bgPlayBtn" aria-label="Play background video">Play background</button>
+  </div>
+  <script>
+    (function(){
+      var v = document.getElementById('bgClip');
+      var playOverlay = document.getElementById('bgPlay');
+      var btn = document.getElementById('bgPlayBtn');
+      if(!v) return;
+
+      // Try to play programmatically (muted). If autoplay is blocked the promise will reject.
+      function tryPlay(){
+        try{
+          var p = v.play();
+          if(p && p.catch){
+            p.catch(function(){
+              // Leave overlay visible so user can click
+              if(playOverlay) playOverlay.style.display = 'block';
+            });
+          } else {
+            // assume playing
+            if(playOverlay) playOverlay.style.display = 'none';
+          }
+        }catch(e){
+          if(playOverlay) playOverlay.style.display = 'block';
+        }
+      }
+
+      // If user interacts anywhere, start the video (most browsers consider this a user gesture)
+      function startOnGesture(){
+        try{
+          v.muted = true;
+          v.play();
+        }catch(e){}
+        if(playOverlay) playOverlay.style.display = 'none';
+        document.removeEventListener('click', startOnGesture);
+        document.removeEventListener('touchstart', startOnGesture);
+      }
+
+      // Play button handler
+      if(btn){
+        btn.addEventListener('click', function(e){
+          e.stopPropagation();
+          v.muted = true;
+          v.play().catch(function(){});
+          if(playOverlay) playOverlay.style.display = 'none';
+        });
+      }
+
+      // If the video errors, show overlay
+      v.addEventListener('error', function(){ if(playOverlay) playOverlay.style.display = 'block'; });
+
+      // Try programmatic play, and attach gesture listeners so any click/tap will start it
+      setTimeout(tryPlay, 150);
+      document.addEventListener('click', startOnGesture);
+      document.addEventListener('touchstart', startOnGesture, {passive:true});
+    })();
+  </script>
+  
+</body>
+</html>

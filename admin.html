@@ -1,0 +1,86 @@
+!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin - Products</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Admin: Add Product</h1>
+      <a class="small-link" href="/index.html">Back to site</a>
+    </header>
+
+    <section class="card">
+      <form id="productForm">
+        <input name="name" placeholder="Product name" required />
+        <input name="skin" placeholder="Skin type (dry/oily/sensitive/acne)" required />
+        <input name="price" placeholder="Price (e.g. $19.99)" />
+        <input name="image" placeholder="Image URL (optional)" />
+        <input name="link" placeholder="Product link (optional)" />
+        <textarea name="desc" placeholder="Short description"></textarea>
+        <button type="submit">Create Product</button>
+      </form>
+      <div id="msg"></div>
+    </section>
+
+    <section class="card">
+      <h2>Existing Products</h2>
+      <div id="existing">Loading...</div>
+    </section>
+  </main>
+  <script>
+    async function postJSON(url, data, token){
+      const headers = { 'Content-Type': 'application/json' };
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+      const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(data) });
+      return res.json();
+    }
+    async function getJSON(url, token){
+      const headers = {};
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+      const res = await fetch(url, { headers });
+      return res.json();
+    }
+
+    const form = document.getElementById('productForm');
+    const msg = document.getElementById('msg');
+    const existing = document.getElementById('existing');
+    const token = localStorage.getItem('token');
+
+    async function loadExisting(){
+      try {
+        const resp = await getJSON('/products?skin=all', token);
+        if (resp.error) return existing.textContent = resp.error;
+        const items = resp.products || resp;
+        existing.innerHTML = '';
+        items.forEach(p => {
+          const d = document.createElement('div'); d.className = 'product'; d.innerHTML = `
+            ${p.image ? `<img src="${p.image}" alt="${p.name}" />` : ''}
+            <h3>${p.name} <span style="font-weight:400;color:#666">${p.price||''}</span></h3>
+            <p>${p.desc||''}</p>
+            <div class="meta"><small>${p.skin}</small> <a href="${p.link||'#'}" target="_blank">link</a></div>`;
+          existing.appendChild(d);
+        });
+      } catch (err) { existing.textContent = 'Failed to load'; }
+    }
+
+    if (!token) {
+      msg.textContent = 'You must be logged in as admin to add products. Please login first at /login.html';
+    }
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      if (!token) return msg.textContent = 'No token found. Login first.';
+      const fd = new FormData(form);
+      const payload = Object.fromEntries(fd.entries());
+      const res = await postJSON('/api/products', payload, token);
+      if (res.error) msg.textContent = res.error; else { msg.textContent = 'Created'; form.reset(); loadExisting(); }
+    });
+
+    loadExisting();
+  </script>
+</body>
+</html>

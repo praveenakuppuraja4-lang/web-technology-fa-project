@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Skincare Recommendations</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="main-page">
+  <main class="container">
+    <header>
+      <h1>Skincare Product Recommendations</h1>
+      <a class="small-link" href="/login.html">Log in / Sign up</a>
+    </header>
+
+    <section class="card layout">
+      <aside class="sidebar">
+        <h2>Skin Types</h2>
+        <div class="skin-panel">
+          <button class="skin-card" data-skin="dry">
+            <img src="/media/skin-dry.jpg" alt="Dry skin example">
+            <div class="label">Dry</div>
+            <small>Hydration-focused</small>
+          </button>
+          <button class="skin-card" data-skin="oily">
+            <img src="/media/skin-oily.jpg" alt="Oily skin example">
+            <div class="label">Oily</div>
+            <small>Oil-control & balancing</small>
+          </button>
+          <button class="skin-card" data-skin="sensitive">
+            <img src="/media/skin-sensitive.jpg" alt="Sensitive skin example">
+            <div class="label">Sensitive</div>
+            <small>Gentle & calming</small>
+          </button>
+          <button class="skin-card" data-skin="acne">
+            <img src="/media/skin-acne.jpg" alt="Acne-prone skin example">
+            <div class="label">Acne-prone</div>
+            <small>Anti-breakout care</small>
+          </button>
+        </div>
+        <input id="searchInput" placeholder="Search products" />
+      </aside>
+
+      <div class="content">
+        <section id="results" class="card">
+          <h2 id="resultsTitle">Recommended Products</h2>
+          <div id="productList" class="grid">Choose a skin type from the left to see recommendations.</div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

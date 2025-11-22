@@ -1,0 +1,121 @@
+root{--bg:#f7f7fb;--card:#fff;--accent:#6b8e23}
+.main-page{--accent:#ff4da6}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:#111}
+.container{max-width:820px;margin:32px auto;padding:0 16px}
+.card{background:var(--card);padding:18px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.06);margin:12px 0}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{margin:.1rem 0}
+input,select{width:100%;padding:10px;margin:8px 0;border:1px solid #ddd;border-radius:6px}
+button{background:var(--accent);color:#fff;padding:10px 14px;border:none;border-radius:6px;cursor:pointer}
+.msg{margin-top:8px;color:#b22222}
+.small-link{font-size:.9rem;color:#666;text-decoration:none}
+#productList .product{border-bottom:1px solid #eee;padding:8px 0}
+#productList .product:last-child{border-bottom:0}
+.product h3{margin:0}
+.product a{color:var(--accent);text-decoration:none}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card .product{border:1px solid #eee;padding:10px;border-radius:8px;background:linear-gradient(180deg,#fff,#fbfbff)}
+.product img{width:100%;height:140px;object-fit:cover;border-radius:6px}
+.product .meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+
+/* New layout for skin panel */
+.layout{display:flex;gap:18px;align-items:flex-start}
+.sidebar{width:300px}
+.skin-panel{display:grid;grid-template-columns:1fr;gap:12px}
+.skin-card{display:block;text-align:left;border-radius:10px;overflow:hidden;border:1px solid #eee;background:linear-gradient(180deg,#fff,#fff7f7);padding:0;cursor:pointer;padding-bottom:8px}
+.skin-card img{width:100%;height:120px;object-fit:cover;display:block}
+.skin-card .label{font-weight:700;padding:8px 12px;font-size:1.05rem;color:#0f172a}
+.skin-card small{display:block;padding:0 12px 8px;color:#666}
+.skin-card:focus{outline:2px solid var(--accent);}
+.skin-card.selected{box-shadow:0 8px 24px rgba(107,142,35,0.12);border-color:var(--accent);}
+
+/* Transitions and hover effects */
+.skin-card{transition:transform .22s cubic-bezier(.2,.9,.2,1), box-shadow .22s, border-color .22s}
+.skin-card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 14px 32px rgba(16,24,40,0.08)}
+.skin-card img{transition:transform .4s ease, filter .35s ease}
+.skin-card:hover img{transform:scale(1.06);filter:brightness(.95)}
+
+/* Product card transitions */
+.card .product{transition:transform .25s ease, box-shadow .25s ease, opacity .28s ease;opacity:1}
+.card .product:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(16,24,40,0.08)}
+
+/* Fade-in animation for product items */
+.fade-in{opacity:0;transform:translateY(8px)}
+.fade-in.show{opacity:1;transform:translateY(0);transition:opacity .36s ease, transform .36s ease}
+
+
+/* Make the page colorful and modern */
+body{background:linear-gradient(180deg,#f3f6ff,#f7f7fb)}
+header h1{color:#0f172a}
+.main-page header h1{color:var(--accent)}
+
+/* Login / hero styles (used on login page) */
+.hero{display:flex;gap:18px;align-items:center;padding:18px;border-radius:10px;background:linear-gradient(90deg,#fff,#f9fbff)}
+.hero .blurb{flex:1}
+
+/* small badge image next to heading in hero */
+.hero .blurb{display:flex;align-items:center;gap:14px}
+.hero .blurb .mini-badge{width:72px;height:72px;object-fit:cover;border-radius:10px;box-shadow:0 8px 18px rgba(16,24,40,0.08)}
+.hero .blurb .blurb-text h2{margin:0}
+.hero .blurb .blurb-text p{margin:6px 0 0;color:#555}
+
+/* Animations */
+@keyframes floatY {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0); }
+}
+@keyframes kenburns {
+    0% { transform: scale(1) translateY(0); }
+    100% { transform: scale(1.06) translateY(-6px); }
+}
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Apply subtle float to the mini badge */
+.mini-badge{animation: floatY 6s ease-in-out infinite; will-change: transform}
+
+/* Very slow kenburns effect for background (moved to .bg-gif element) */
+
+/* Hero entrance */
+.card.hero{opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s ease}
+.card.hero.show{opacity:1;transform:translateY(0)}
+
+
+/* Auth card (signup/login tabs) */
+.auth-card .auth-tabs{display:flex;border-radius:8px 8px 0 0;background:linear-gradient(90deg,#fff,#f6f9ff);overflow:hidden}
+.auth-card .tab{flex:1;padding:12px 16px;cursor:pointer;border:none;background:transparent;font-weight:700;color:#444}
+.auth-card .tab.active{background:linear-gradient(90deg,#fff,#f2fff0);color:var(--accent);box-shadow:inset 0 -1px 0 rgba(0,0,0,0.03)}
+.auth-forms{padding:16px}
+.form-panel{transition:opacity .28s ease, transform .28s ease}
+.form-panel.hidden{display:none;opacity:0;transform:translateY(6px)}
+.auth-card input{width:100%;padding:10px;margin:8px 0;border:1px solid #e6e9ef;border-radius:8px}
+.auth-card button{width:100%;padding:10px;border-radius:8px}
+.auth-card .muted{color:#666;font-size:.9rem;margin-top:8px}
+.auth-card .muted a{color:var(--accent);text-decoration:none}
+
+/* Login page background (video iframe) */
+.login-bg{min-height:100vh}
+.bg-video{position:fixed;inset:0;overflow:hidden;z-index:-3;pointer-events:none}
+.bg-video{position:fixed;top:50%;left:50%;width:177.78vh;height:100vh;min-width:177.78vh;min-height:100vh;transform:translate(-50%,-50%);object-fit:cover;border:0;filter:brightness(0.68) saturate(0.98);pointer-events:none}
+.login-bg::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0.36),rgba(10,10,10,0.5));z-index:-2}
+
+.login-bg .container{position:relative;z-index:2}
+/* Make auth card legible on background */
+.login-bg .auth-card{background:rgba(255,255,255,0.92);box-shadow:0 12px 30px rgba(4,9,20,0.08)}
+.login-bg .hero{background:transparent}
+.login-bg .hero .blurb h2{color:#fff}
+.login-bg .hero .blurb p{color:rgba(255,255,255,0.9)}
+.login-bg .auth-card .muted{color:#333}
+.login-bg .auth-card .msg{color:#b22222}
+
+/* Small fallback play control shown if autoplay is blocked */
+.bg-play{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1000;display:block}
+.bg-play button{background:rgba(255,255,255,0.96);border:0;padding:16px 22px;border-radius:999px;font-weight:800;font-size:1rem;box-shadow:0 18px 40px rgba(0,0,0,0.28);cursor:pointer}
+.bg-play button:focus{outline:2px solid var(--accent)}
+
+
